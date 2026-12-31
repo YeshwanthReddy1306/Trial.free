@@ -1,5 +1,5 @@
-# Yeshwanth Reddy — Ads + Funnels
+# Yeshwanth Reddy · AI and workflow automation
 
-Portfolio page: UGC-style ads, Meta campaigns and the Shopify pages, bundles and automations behind them.
+Portfolio page: automations and AI tools first, then UGC-style ads and the pages behind them.
 
-Single self-contained `index.html`. To publish with GitHub Pages: Settings → Pages → Deploy from branch → `main` / root.
+Single self-contained `index.html`, deployed on Vercel from `main`.

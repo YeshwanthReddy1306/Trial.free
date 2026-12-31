@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yeshwanth Reddy — Ads + Funnels</title>
-<meta name="description" content="UGC-style ads, Meta campaigns and the Shopify pages behind them, by Yeshwanth Reddy.">
+<title>Yeshwanth Reddy · AI and workflow automation</title>
+<meta name="description" content="Automations that replace repeated manual work, plus UGC-style ads and web pages, by Yeshwanth Reddy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: confident, practical, a builder showing real work to a D2C founder
-   IDEA: an ad storyboard sheet: phone frames with the actual hook lines, then the funnel behind them
-   PICTURE: three phone frames in the hero, each playing its real script line as captions
-   COLOUR and TYPE: electric blue fields, white phones, coral accent; Archivo 800 headings + Inter body
-   LAYOUT: blue hero band with title and phones, then ads, after-the-click builds, AI builds, process, contact */
+/* VOICE: plain, practical, a builder showing real work
+   IDEA: the manual task and the automation that replaces it, shown as a running workflow
+   PICTURE: the ReviewFlow steps in the hero; the three ad phones sit in the Ads section
+   COLOUR and TYPE: electric blue fields, white cards, coral accent; Archivo 800 headings + Inter body
+   LAYOUT: hero with workflow, automations, AI tools, how I work, ads, pages and sites, about, contact */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#121318,#eef0f6);--soft:light-dark(#4b5060,#a9afc0);
 --line:light-dark(#e3e5ec,#262a36);--card:light-dark(#f5f6fa,#171a23);
@@ -68,7 +68,28 @@ nav a.cta{background:#fff;color:var(--blue);text-decoration:none;font-weight:600
 @keyframes fill{to{width:100%}}
 @media(prefers-reduced-motion:reduce){.bar i{animation:none;width:40%}}
 
+/* workflow panel */
+.flow{background:var(--bg);color:var(--ink);border-radius:22px;padding:clamp(18px,2.4vw,28px);box-shadow:0 24px 48px -18px rgba(0,0,20,.55)}
+.flow h2{font-size:19px;letter-spacing:0}
+.flow .note{color:var(--soft);font-size:14px;margin-top:4px}
+.flow ol{list-style:none;margin:20px 0 0;padding:0}
+.flow li{position:relative;padding:0 0 20px 30px}
+.flow li:last-child{padding-bottom:0}
+.flow li::before{content:"";position:absolute;left:4px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--blue2)}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:9px;top:23px;bottom:-3px;width:2px;background:var(--line)}
+.flow li.stop::before{background:var(--coral)}
+.flow li b{display:block;font-weight:600;line-height:1.4}
+.flow li span{color:var(--soft);font-size:15px}
+
 /* sections */
+.sub{font-size:24px;margin:44px 0 18px}
+.wide{grid-column:span 2}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gos{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:auto}
+.adhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;margin-bottom:36px}
+.adhead p{color:var(--soft);margin-top:14px;max-width:36em}
+.adhead .phones{padding-top:22px}
+.adhead .phone{max-width:170px}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px;margin-bottom:28px}
 .head p{color:var(--soft);max-width:40em}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -107,8 +128,8 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 @media(max-width:900px){.grid,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.hero .wrap,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}.phones{width:100%;max-width:460px;margin:8px auto 0}}
-@media(max-width:600px){.grid,.steps{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}.phone:nth-child(2){transform:translateY(-12px)}.cap{font-size:12px}}
+@media(max-width:760px){.hero .wrap,.about,.adhead,.contact .wrap{grid-template-columns:minmax(0,1fr)}.phones{width:100%;max-width:460px;margin:8px auto 0}}
+@media(max-width:600px){.grid,.grid.two,.steps{grid-template-columns:minmax(0,1fr)}.wide{grid-column:auto}nav a.l{display:none}.phone:nth-child(2){transform:translateY(-12px)}.cap{font-size:12px}}
 </style>
 </head>
 <body>
@@ -116,42 +137,137 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <nav aria-label="Main">
   <div class="wrap">
     <a class="me" href="#top">Yeshwanth Reddy</a>
-    <a class="l" href="#ads">Ads</a>
-    <a class="l" href="#funnel">After the click</a>
-    <a class="l" href="#ai">AI builds</a>
+    <a class="l" href="#automations">Automations</a>
     <a class="l" href="#how">How I work</a>
-    <a class="cta" href="#contact">Free ad teardown</a>
+    <a class="l" href="#ads">Ads</a>
+    <a class="l" href="#pages">Pages and sites</a>
+    <a class="cta" href="#contact">Contact</a>
   </div>
 </nav>
 
 <header class="hero band" id="top">
   <div class="wrap">
     <div>
-      <h1>I make the ad, then build what happens after the click.</h1>
-      <p class="lede">UGC-style video ads and Meta campaigns for Shopify brands, plus the landing pages, bundles and automations that turn the click into an order. I'm a computer science engineer, so I build the funnel myself instead of handing it off.</p>
+      <h1>I find the work your team repeats by hand, and automate it.</h1>
+      <p class="lede">Reports, follow-ups, bookings and data entry, turned into workflows you can check and control. I build in Python, FastAPI and n8n, and use AI models where a task needs reading or writing. I also make video ads and the pages behind them.</p>
       <div class="btns">
-        <a class="btn w" href="#contact">Get a free teardown of your ads</a>
-        <a class="btn o" href="#ads">See the work</a>
+        <a class="btn w" href="#automations">See the automations</a>
+        <a class="btn o" href="#contact">Tell me about a manual task</a>
       </div>
       <div class="facts">
-        <div><b>UGC ads</b> · scripts, hooks, AI production</div>
-        <div><b>Meta Ads</b> · testing and management</div>
-        <div><b>Funnels</b> · Shopify pages, bundles, bots</div>
+        <div><b>Automations</b> · reports, reminders, bookings</div>
+        <div><b>AI tools</b> · chat over documents, assistants</div>
+        <div><b>Ads</b> · UGC-style video, Meta campaigns</div>
       </div>
     </div>
+    <div class="flow">
+      <h2>ReviewFlow: asking for a review after a job</h2>
+      <p class="note">My own build. The live demo runs on simulated data.</p>
+      <ol>
+        <li><b>A job is marked complete</b><span>Nobody has to remember to follow up.</span></li>
+        <li><b>The customer gets a review link</b><span>By text, an hour later unless the business changes it.</span></li>
+        <li><b>No click? One reminder</b><span>Skipped if they already opened the link.</span></li>
+        <li class="stop"><b>They reply STOP? It stops</b><span>That number is never texted again.</span></li>
+        <li><b>The owner gets a results report</b><span>Who was reached, who clicked, what failed.</span></li>
+      </ol>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="automations">
+  <div class="wrap">
+    <div class="head">
+      <h2>Automations</h2>
+      <p>My own projects and demos, each one labelled. None of them runs for a client yet, and demo data is marked as simulated or sample.</p>
+    </div>
+    <div class="grid">
+      <article class="card wide">
+        <span class="label">Live demo · simulated data</span>
+        <h3>ReviewFlow: review requests after a job</h3>
+        <p>Replaces chasing customers by hand. It asks for a Google review after a job, sends one reminder only if they don't click, and stops when they reply STOP. One install serves several businesses, and each owner gets a results report. 39 automated tests cover it.</p>
+        <p class="stack-row">Python · FastAPI · SQLite · Twilio</p>
+        <div class="gos">
+          <a class="go" href="https://reviewflow-yesh.vercel.app">Try the demo →</a>
+          <a class="go" href="https://github.com/YeshwanthReddy1306/ReviewFlow">Read the code →</a>
+        </div>
+      </article>
+      <article class="card">
+        <span class="label">Personal project</span>
+        <h3>Daily report by email</h3>
+        <p>Collected public posts for 12 brands on a schedule, combined them into one CSV and emailed it to me, with my laptop off.</p>
+        <p class="stack-row">Python · GitHub Actions</p>
+      </article>
+      <article class="card">
+        <span class="label">Sample data</span>
+        <h3>Shipment and billing report</h3>
+        <p>Joins branch shipment sheets with billing, cleans mismatched shipment numbers, and flags late, repeated and unbilled shipments.</p>
+        <p class="stack-row">Excel formulas</p>
+      </article>
+      <article class="card">
+        <span class="label">Demo</span>
+        <h3>WhatsApp clinic bot</h3>
+        <p>An FAQ and booking assistant for an eye clinic, built as a demo so patients get answers without waiting on a call.</p>
+        <p class="stack-row">Chatbot flows · FAQ automation</p>
+      </article>
+      <article class="card">
+        <span class="label">Personal project</span>
+        <h3>Auto-posting workflow</h3>
+        <p>An n8n workflow that reads a progress log from Google Sheets and publishes posts to LinkedIn and X automatically.</p>
+        <p class="stack-row">n8n · Google Sheets · LinkedIn and X APIs</p>
+      </article>
+    </div>
+    <h3 class="sub">AI tools</h3>
+    <div class="grid two">
+      <article class="card">
+        <h3>RAG PDF chatbot</h3>
+        <p>Upload a PDF and ask questions about it. Splits documents into chunks, embeds them and retrieves answers with conversation memory.</p>
+        <p class="stack-row">React · FastAPI · LangChain · ChromaDB · OpenAI</p>
+      </article>
+      <article class="card">
+        <h3>AI resume summarizer</h3>
+        <p>Reads a PDF resume, compares it against a job description and returns an ATS score, skill gaps and fixes. Ships as a web app and a CLI.</p>
+        <p class="stack-row">Python · JavaScript · Claude API</p>
+        <a class="go" href="https://yeshwanthreddy1306.github.io/AI-Resume-Summarizer/">Open project →</a>
+      </article>
+      <article class="card">
+        <h3>Churn simulator with explainable AI</h3>
+        <p>A churn prediction model trained in Python, with a live dashboard in the browser that explains why each customer is at risk.</p>
+        <p class="stack-row">Python · scikit-learn · XAI dashboard</p>
+        <a class="go" href="https://yeshwanthreddy1306.github.io/linkedIn-churn-simulator/">Open project →</a>
+      </article>
+      <article class="card">
+        <h3>Bachat</h3>
+        <p>An AI-powered money-literacy web app, built for a competition, that explains everyday finance in plain language.</p>
+        <a class="go" href="https://daddyyy.niat.tech/">Open project →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="how">
+  <div class="wrap">
+    <div class="head"><h2>How I work</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Find the manual step</h3><p>You walk me through how the work gets done today. I look for the part people repeat by hand and what it feeds into.</p></div>
+      <div class="step"><h3>Start from sample data</h3><p>I ask for a few masked rows and the result your team makes from them now. I see those before I give you a price.</p></div>
+      <div class="step"><h3>Build it and check it</h3><p>I build the automation, compare its output with your own, and explain in plain words how to run it and what it won't do.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ads">
+  <div class="wrap">
+    <div class="adhead">
+      <div>
+        <h2>Ads</h2>
+        <p>I also write and produce UGC-style video ads, with three hooks per concept so there is something to test in Meta Ads.</p>
+        <p>These are spec ads and concepts I made for real brands to show what I'd run for them. None of these brands are clients yet; each one is labelled.</p>
+      </div>
     <div class="phones" aria-label="Hook lines from three of my ads">
       <div class="phone"><div class="screen s1"><span class="tag">Activewear</span><div class="cap" data-lines='["The workout is 10x better when you like your outfit.","Survives heavy leg day.","Walk straight into the café after."]'><span></span></div><div class="bar"><i></i></div></div></div>
       <div class="phone"><div class="screen s2"><span class="tag">Auto parts</span><div class="cap" data-lines='["Build your bundle. Unlock 15% off.","One-click Shopify checkout.","3 hooks per concept, every month."]'><span></span></div><div class="bar"><i></i></div></div></div>
       <div class="phone"><div class="screen s3"><span class="tag">Smart feeder</span><div class="cap" data-lines='["I didn&#39;t know that bird lived here.","The feeder names every visitor.","You just look at your phone."]'><span></span></div><div class="bar"><i></i></div></div></div>
     </div>
-  </div>
-</header>
-
-<section class="band" id="ads">
-  <div class="wrap">
-    <div class="head">
-      <h2>Ads</h2>
-      <p>Spec ads and concepts I made for real brands to show what I'd run for them. None of these brands are clients yet; each one is labelled.</p>
     </div>
     <div class="grid">
       <article class="card">
@@ -177,11 +293,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   </div>
 </section>
 
-<section class="band alt" id="funnel">
+<section class="band alt" id="pages">
   <div class="wrap">
     <div class="head">
-      <h2>After the click</h2>
-      <p>An ad only works if the page it lands on works. These are pages, audits and tools I built.</p>
+      <h2>Pages and sites</h2>
+      <p>Pages, audits and tools I built, including where an ad's click should land.</p>
     </div>
     <div class="grid">
       <article class="card">
@@ -208,74 +324,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   </div>
 </section>
 
-<section class="band" id="ai">
-  <div class="wrap">
-    <div class="head">
-      <h2>AI and automation builds</h2>
-      <p>The engineering behind the ads: I write the code for chatbots, automations and data tools myself.</p>
-    </div>
-    <div class="grid">
-      <article class="card">
-        <h3>RAG PDF chatbot</h3>
-        <p>Upload a PDF and ask questions about it. Splits documents into chunks, embeds them and retrieves answers with conversation memory.</p>
-        <p class="stack-row">React · FastAPI · LangChain · ChromaDB · OpenAI</p>
-        <a class="go" href="https://yeshwanthreddy1306.github.io/RAG-based-PDF-chatbot/">Open project →</a>
-      </article>
-      <article class="card">
-        <h3>Churn simulator with explainable AI</h3>
-        <p>A churn prediction model trained in Python, with a live dashboard in the browser that explains why each customer is at risk.</p>
-        <p class="stack-row">Python · scikit-learn · XAI dashboard</p>
-        <a class="go" href="https://yeshwanthreddy1306.github.io/linkedIn-churn-simulator/">Open project →</a>
-      </article>
-      <article class="card">
-        <h3>AI resume summarizer</h3>
-        <p>Reads a PDF resume, compares it against a job description and returns an ATS score, skill gaps and fixes. Ships as a web app and a CLI.</p>
-        <p class="stack-row">Python · JavaScript · Claude API</p>
-        <a class="go" href="https://yeshwanthreddy1306.github.io/AI-Resume-Summarizer/">Open project →</a>
-      </article>
-      <article class="card">
-        <h3>Auto-posting workflow</h3>
-        <p>An n8n workflow that reads a progress log from Google Sheets and publishes posts to LinkedIn and X automatically.</p>
-        <p class="stack-row">n8n · Google Sheets · LinkedIn and X APIs</p>
-      </article>
-      <article class="card">
-        <h3>WhatsApp clinic bot</h3>
-        <p>An FAQ and booking assistant for an eye clinic, built as a demo so patients get answers without waiting on a call.</p>
-        <p class="stack-row">Chatbot flows · FAQ automation</p>
-      </article>
-      <article class="card">
-        <h3>Bachat</h3>
-        <p>An AI-powered money-literacy web app, built for a competition, that explains everyday finance in plain language.</p>
-        <a class="go" href="https://daddyyy.niat.tech/">Open project →</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="band alt" id="how">
-  <div class="wrap">
-    <div class="head"><h2>How I work with a brand</h2></div>
-    <div class="steps">
-      <div class="step"><h3>Teardown</h3><p>I go through your current ads and landing page and send you a short breakdown: where the hook loses people, what the page makes hard, and what I'd test first. Free, and you keep it.</p></div>
-      <div class="step"><h3>Test ads</h3><p>I write and produce UGC-style concepts with three hooks each, then launch and read them in Meta Ads so the winners get the budget.</p></div>
-      <div class="step"><h3>Fix the funnel</h3><p>If the clicks come but orders don't, I build the fix: a sharper landing page, a bundle, a quiz or an automation.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="band">
   <div class="wrap about">
     <div>
       <h2>About me</h2>
-      <p>I'm Yeshwanth, a computer science engineering student at NIAT in Hyderabad and part of its BRAVE entrepreneurship program, where I build AI tools and websites for real businesses and pitch them. I work with brands in the US and elsewhere, on your time zone.</p>
-      <p>I'll tell you what I've done and what I haven't. Every spec ad here is labelled, and I don't put numbers on this page that I can't show you.</p>
+      <p>I'm Yeshwanth, a computer science student at NIAT in Hyderabad and part of its BRAVE entrepreneurship program. I started with ads and Shopify tools for brands, and moved to AI automation in November 2026.</p>
+      <p>I'll tell you what I've done and what I haven't. Every demo and spec ad here is labelled, and I don't put numbers on this page that I can't show you.</p>
     </div>
     <ul>
-      <li><span>Degree</span><b>B.Tech CS, NIAT · SGPA 9.22</b></li>
+      <li><span>Degree</span><b>B.Tech CS, NIAT · CGPA 8.57</b></li>
       <li><span>Based in</span><b>Hyderabad, India</b></li>
-      <li><span>Works with</span><b>US, UK, Canada, UAE brands</b></li>
+      <li><span>Certificate</span><b>Gen AI, FutureSkills Prime · 100%</b></li>
       <li><span>Languages</span><b>English, Hindi, Telugu</b></li>
-      <li><span>Code</span><b>Python, JavaScript, React, FastAPI</b></li>
+      <li><span>Code</span><b>Python, FastAPI, n8n, JavaScript, React</b></li>
     </ul>
   </div>
 </section>
@@ -283,18 +344,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section class="contact band" id="contact">
   <div class="wrap">
     <div>
-      <h2>Want a free teardown of your ads?</h2>
-      <p>Send me your brand name or a link to one of your ads. Within two days I'll send a short breakdown of what's working, what isn't, and the first thing I'd test.</p>
+      <h2>What does your team still do by hand?</h2>
+      <p>Tell me about one task that gets repeated every day or week. I'll reply with whether it can be automated and what I'd need to see first.</p>
+      <p>Here for ads? Send a link to one of yours and I'll send back a free teardown within two days.</p>
     </div>
     <div class="links">
-      <a href="mailto:smileyesh2007@gmail.com?subject=Ad%20teardown"><span>Email</span><small>smileyesh2007@gmail.com</small></a>
+      <a href="mailto:smileyesh2007@gmail.com?subject=A%20task%20to%20automate"><span>Email</span><small>smileyesh2007@gmail.com</small></a>
       <a href="https://linkedin.com/in/yeshwanth-reddy-chintala-b3528b366"><span>LinkedIn</span><small>Yeshwanth Reddy Chintala</small></a>
       <a href="https://github.com/YeshwanthReddy1306"><span>GitHub</span><small>YeshwanthReddy1306</small></a>
     </div>
   </div>
 </section>
 
-<footer><div class="wrap"><span>© 2026 Yeshwanth Reddy</span><span>Ads, Meta campaigns and funnels for D2C brands</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Yeshwanth Reddy</span><span>AI and workflow automation, ads and pages</span></div></footer>
 
 <script>
 {
